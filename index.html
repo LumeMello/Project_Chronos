@@ -1,0 +1,513 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Guia de Personalização Hyprland - Estilo Katana ZERO</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=VT323&family=Roboto+Mono:wght@400;700&display=swap" rel="stylesheet">
+    <!-- Chosen Palette: Katana ZERO Neon (Deep Purple, Neon Pink, Cyan) -->
+    <!-- Application Structure Plan: A single-page, vertical step-by-step guide. A fixed sidebar allows users to navigate between major configuration stages (Setup, Hyprland, Waybar, Transitions). This linear, sequential structure is the most intuitive for a tutorial or manual, allowing users to follow along from start to finish or jump to a specific section they need help with. The focus is on clarity and ease of following the instructions. -->
+    <!-- Visualization & Content Choices: Report Info: Step-by-step instructions. Goal: Guide user. Viz/Presentation: Styled text and code blocks. Interaction: Clickable navigation, copy-to-clipboard buttons for code. Justification: Code blocks are essential for a technical guide. Copy buttons improve usability. This avoids complex visualizations, focusing on delivering clear, actionable instructions. Library/Method: Vanilla JS for navigation and copy functions. -->
+    <!-- CONFIRMATION: NO SVG graphics used. NO Mermaid JS used. -->
+    <style>
+        body {
+            font-family: 'Roboto Mono', monospace;
+            background-color: #1a101f;
+            color: #e0e0e0;
+            overflow-x: hidden;
+        }
+        .font-display {
+            font-family: 'VT323', monospace;
+        }
+        .main-container::before {
+            content: '';
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: repeating-linear-gradient(0deg, rgba(0, 0, 0, 0) 0px, rgba(0, 0, 0, 0) 1px, rgba(255,255,255,0.05) 2px, rgba(255,255,255,0.05) 3px);
+            opacity: 0.5;
+            pointer-events: none;
+            z-index: 1000;
+        }
+        .neon-text-pink { color: #f000b8; }
+        .neon-text-cyan { color: #00f0f0; }
+        .bg-katana-dark { background-color: #1a101f; }
+        .bg-katana-mid { background-color: #2c1c3b; }
+        .border-katana-pink { border-color: #f000b8; }
+        .border-katana-cyan { border-color: #00f0f0; }
+        .shadow-neon-pink { box-shadow: 0 0 5px #f000b8, 0 0 10px #f000b8, 0 0 15px #f000b8; }
+        .shadow-neon-cyan { box-shadow: 0 0 5px #00f0f0, 0 0 10px #00f0f0, 0 0 15px #00f0f0; }
+        
+        ::-webkit-scrollbar { width: 8px; }
+        ::-webkit-scrollbar-track { background: #2c1c3b; }
+        ::-webkit-scrollbar-thumb { background: #f000b8; }
+        ::-webkit-scrollbar-thumb:hover { background: #ff33cc; }
+
+        .nav-link.active {
+            background-color: #f000b8;
+            color: #1a101f;
+            transform: translateX(5px);
+        }
+        .step-content {
+            display: none;
+        }
+        .step-content.active {
+            display: block;
+        }
+        pre {
+            background-color: #110a16;
+            border: 1px solid #f000b8;
+            padding: 1rem;
+            border-radius: 8px;
+            overflow-x: auto;
+            position: relative;
+        }
+        code {
+            font-family: 'Roboto Mono', monospace;
+        }
+        .copy-btn {
+            position: absolute;
+            top: 10px;
+            right: 10px;
+            background-color: #f000b8;
+            color: #1a101f;
+            border: none;
+            padding: 4px 8px;
+            border-radius: 4px;
+            cursor: pointer;
+            font-size: 0.8rem;
+            transition: background-color 0.2s;
+        }
+        .copy-btn:hover {
+            background-color: #ff33cc;
+        }
+    </style>
+</head>
+<body class="bg-katana-dark main-container">
+
+    <div class="flex flex-col md:flex-row min-h-screen">
+        <aside class="w-full md:w-64 bg-katana-mid p-4 md:fixed md:h-full">
+            <h1 class="font-display text-4xl neon-text-pink mb-2">Katana ZERO</h1>
+            <h2 class="font-display text-2xl neon-text-cyan mb-8">Hyprland Rice</h2>
+            <nav id="navigation" class="flex flex-row md:flex-col space-x-2 md:space-x-0 md:space-y-2 overflow-x-auto pb-2">
+                <a href="#intro" class="nav-link text-lg p-2 rounded-md transition-all duration-200 hover:bg-fuchsia-700/50 whitespace-nowrap">Introdução</a>
+                <a href="#prerequisitos" class="nav-link text-lg p-2 rounded-md transition-all duration-200 hover:bg-fuchsia-700/50 whitespace-nowrap">1. Pré-requisitos</a>
+                <a href="#hyprland" class="nav-link text-lg p-2 rounded-md transition-all duration-200 hover:bg-fuchsia-700/50 whitespace-nowrap">2. Hyprland Conf</a>
+                <a href="#waybar" class="nav-link text-lg p-2 rounded-md transition-all duration-200 hover:bg-fuchsia-700/50 whitespace-nowrap">3. Waybar</a>
+                <a href="#controles" class="nav-link text-lg p-2 rounded-md transition-all duration-200 hover:bg-fuchsia-700/50 whitespace-nowrap">4. Painel de Controle</a>
+                <a href="#glitch" class="nav-link text-lg p-2 rounded-md transition-all duration-200 hover:bg-fuchsia-700/50 whitespace-nowrap">5. Efeito Glitch</a>
+                <a href="#final" class="nav-link text-lg p-2 rounded-md transition-all duration-200 hover:bg-fuchsia-700/50 whitespace-nowrap">6. Toques Finais</a>
+            </nav>
+        </aside>
+
+        <main class="flex-1 md:ml-64 p-6 lg:p-10">
+            <div id="intro" class="step-content">
+                <h2 class="font-display text-5xl neon-text-cyan mb-4">Não deixe o passado para trás.</h2>
+                <p class="text-lg leading-relaxed mb-6">
+                    Bem-vindo a este guia para transformar seu desktop Hyprland em uma experiência imersiva inspirada na estética neon-noir de Katana ZERO. Este não é apenas um "rice", é uma alteração de percepção. Vamos configurar cada componente, desde a barra de status até as transições de workspace, para refletir o estilo e a atmosfera do jogo.
+                </p>
+                <p class="text-lg leading-relaxed">
+                    Siga os passos com atenção. O tempo é uma ferramenta. Use-o com sabedoria.
+                </p>
+            </div>
+
+            <div id="prerequisitos" class="step-content">
+                <h2 class="font-display text-4xl neon-text-cyan mb-6">Fase 1: Preparação</h2>
+                <p class="mb-6">Antes de começar a distorcer a realidade, você precisa das ferramentas certas. Certifique-se de que os seguintes pacotes estão instalados no seu sistema. Use o gerenciador de pacotes da sua distribuição.</p>
+                <h3 class="font-display text-2xl neon-text-pink mb-4">Pacotes Essenciais:</h3>
+                <ul class="list-disc list-inside mb-6 space-y-2">
+                    <li><code class="text-white bg-black/50 p-1 rounded">hyprland</code>: O compositor Wayland.</li>
+                    <li><code class="text-white bg-black/50 p-1 rounded">waybar</code>: A nossa barra de status.</li>
+                    <li><code class="text-white bg-black/50 p-1 rounded">swww</code>: Para gerenciar wallpapers animados.</li>
+                    <li><code class="text-white bg-black/50 p-1 rounded">wlogout</code>: Para um menu de desligamento gráfico.</li>
+                    <li><code class="text-white bg-black/50 p-1 rounded">playerctl</code>: Para controlar o Spotify/música.</li>
+                    <li><code class="text-white bg-black/50 p-1 rounded">brightnessctl</code>: Para controlar a luminosidade da tela.</li>
+                    <li><code class="text-white bg-black/50 p-1 rounded">pavucontrol</code> ou similar para controle de volume.</li>
+                    <li><code class="text-white bg-black/50 p-1 rounded">eww</code>: ElKowars Wacky Widgets, para o nosso painel de controle.</li>
+                    <li><code class="text-white bg-black/50 p-1 rounded">hyprshade</code>: Para aplicar shaders e criar o efeito glitch.</li>
+                    <li>Uma Nerd Font (ex: FiraCode Nerd Font) para os ícones.</li>
+                </ul>
+                <h3 class="font-display text-2xl neon-text-pink mb-2">Exemplo de Instalação (Arch Linux):</h3>
+                <pre><button class="copy-btn">Copiar</button><code>sudo pacman -S hyprland waybar swww wlogout playerctl brightnessctl pavucontrol eww-wayland hyprshade ttf-firacode-nerd</code></pre>
+            </div>
+
+            <div id="hyprland" class="step-content">
+                <h2 class="font-display text-4xl neon-text-cyan mb-6">Fase 2: A Mente do Sistema</h2>
+                <p class="mb-6">O arquivo <code class="bg-black/50 p-1 rounded">~/.config/hypr/hyprland.conf</code> é o cérebro da operação. É aqui que definimos o comportamento fundamental do nosso ambiente.</p>
+                
+                <h3 class="font-display text-2xl neon-text-pink mb-2">Configurações Iniciais e Execução Automática</h3>
+                <p class="mb-4">Primeiro, configure o básico: monitor, programas que iniciam com o sistema e algumas variáveis de ambiente.</p>
+                <pre><button class="copy-btn">Copiar</button><code># ~/.config/hypr/hyprland.conf
+
+# Monitor
+monitor=,preferred,auto,1
+
+# Executar ao iniciar
+exec-once = waybar &
+exec-once = swww-init &
+exec-once = swww img /caminho/para/seu/wallpaper.gif
+
+# Variáveis de ambiente
+env = XCURSOR_SIZE,24
+
+input {
+    kb_layout = br
+    follow_mouse = 1
+    sensitivity = 0 
+}
+
+general {
+    gaps_in = 5
+    gaps_out = 10
+    border_size = 2
+    col.active_border = rgba(f000b8ff) rgba(00f0f0ff) 45deg
+    col.inactive_border = rgba(595959aa)
+    layout = dwindle
+}
+
+decoration {
+    rounding = 10
+    blur {
+        enabled = true
+        size = 3
+        passes = 1
+    }
+    drop_shadow = yes
+    shadow_range = 4
+    shadow_render_power = 3
+    col.shadow = rgba(1a1a1a66)
+}
+
+animations {
+    enabled = yes
+    bezier = myBezier, 0.05, 0.9, 0.1, 1.05
+    animation = windows, 1, 7, myBezier
+    animation = windowsOut, 1, 7, default, popin 80%
+    animation = border, 1, 10, default
+    animation = fade, 1, 7, default
+    animation = workspaces, 1, 6, default
+}</code></pre>
+                
+                <h3 class="font-display text-2xl neon-text-pink mt-8 mb-2">Atalhos (Keybindings)</h3>
+                <p class="mb-4">Defina seus atalhos para lançar programas e controlar o sistema. <code class="bg-black/50 p-1 rounded">SUPER</code> é a tecla Windows.</p>
+                <pre><button class="copy-btn">Copiar</button><code># Atalhos
+bind = SUPER, RETURN, exec, kitty
+bind = SUPER, Q, killactive, 
+bind = SUPER, E, exec, thunar
+bind = SUPER, D, exec, rofi -show drun
+bind = SUPER, P, pseudo, # dwindle
+bind = SUPER, J, togglesplit, # dwindle
+
+# Mover foco
+bind = SUPER, left, movefocus, l
+bind = SUPER, right, movefocus, r
+bind = SUPER, up, movefocus, u
+bind = SUPER, down, movefocus, d
+
+# Mudar para Workspaces
+bind = SUPER, 1, workspace, 1
+bind = SUPER, 2, workspace, 2
+# ... etc para 9 e 0
+
+# Mover janela para Workspace
+bind = SUPER SHIFT, 1, movetoworkspace, 1
+bind = SUPER SHIFT, 2, movetoworkspace, 2
+# ... etc para 9 e 0
+</code></pre>
+            </div>
+
+            <div id="waybar" class="step-content">
+                <h2 class="font-display text-4xl neon-text-cyan mb-6">Fase 3: O Painel de Percepção</h2>
+                <p class="mb-6">A Waybar é nossa interface com o fluxo de informações. Vamos configurá-la em <code class="bg-black/50 p-1 rounded">~/.config/waybar/config</code> e estilizá-la em <code class="bg-black/50 p-1 rounded">~/.config/waybar/style.css</code>.</p>
+
+                <h3 class="font-display text-2xl neon-text-pink mb-2">Configuração dos Módulos (~/.config/waybar/config)</h3>
+                <p class="mb-4">Defina quais módulos aparecerão na barra e sua ordem.</p>
+                <pre><button class="copy-btn">Copiar</button><code>{
+    "layer": "top",
+    "position": "top",
+    "height": 35,
+    "modules-left": ["hyprland/workspaces", "custom/spotify"],
+    "modules-center": ["clock"],
+    "modules-right": ["custom/discord", "pulseaudio", "custom/control"],
+
+    "hyprland/workspaces": {
+        "format": "{icon}",
+        "on-click": "activate",
+        "format-icons": {
+            "1": "󰈹",
+            "2": "󰊯",
+            "3": "󰙯",
+            "4": "",
+            "5": "󰒋",
+            "default": ""
+        }
+    },
+    "clock": {
+        "format": "{:%H:%M}",
+        "tooltip-format": "<big>{:%Y %B}</big>\n<tt><small>{calendar}</small></tt>"
+    },
+    "custom/spotify": {
+        "format": " {}",
+        "return-type": "json",
+        "max-length": 40,
+        "exec": "python /path/to/your/spotify_script.py",
+        "on-click": "playerctl play-pause",
+        "on-scroll-up": "playerctl next",
+        "on-scroll-down": "playerctl previous"
+    },
+    "pulseaudio": {
+        "format": "{icon} {volume}%",
+        "format-muted": "󰝟",
+        "format-icons": {
+            "default": ["", "", ""]
+        },
+        "on-click": "pavucontrol"
+    },
+    "custom/discord": {
+        "format": "󰙯",
+        "exec": "pgrep -x Discord && echo 'ON' || echo 'OFF'",
+        "interval": 5,
+        "tooltip": true
+    },
+    "custom/control": {
+        "format": "",
+        "on-click": "eww open control_panel --toggle"
+    }
+}</code></pre>
+                <h3 class="font-display text-2xl neon-text-pink mt-8 mb-2">Estilo (~/.config/waybar/style.css)</h3>
+                <p class="mb-4">Agora, a estética. Cores neon, fundo escuro e a fonte certa.</p>
+                <pre><button class="copy-btn">Copiar</button><code>* {
+    border: none;
+    border-radius: 0;
+    font-family: 'FiraCode Nerd Font', monospace;
+    font-size: 16px;
+    min-height: 0;
+}
+
+window#waybar {
+    background: rgba(26, 16, 31, 0.8);
+    color: #e0e0e0;
+}
+
+#workspaces button {
+    padding: 0 10px;
+    color: #a0a0a0;
+}
+
+#workspaces button.active {
+    color: #f000b8;
+    border-bottom: 2px solid #f000b8;
+}
+
+#workspaces button:hover {
+    background: #2c1c3b;
+    border-bottom: 2px solid #00f0f0;
+    color: #00f0f0;
+}
+
+#clock, #pulseaudio, #custom-spotify, #custom-discord, #custom-control {
+    padding: 0 10px;
+}
+
+#custom-spotify {
+    color: #1DB954;
+}
+
+#custom-control {
+    color: #00f0f0;
+}
+</code></pre>
+            </div>
+            
+            <div id="controles" class="step-content">
+                 <h2 class="font-display text-4xl neon-text-cyan mb-6">Fase 4: O Painel de Controle</h2>
+                <p class="mb-6">O botão na Waybar abrirá um painel flutuante criado com EWW. Crie os arquivos em <code class="bg-black/50 p-1 rounded">~/.config/eww/</code>.</p>
+                
+                <h3 class="font-display text-2xl neon-text-pink mb-2">Estrutura do Painel (eww.yuck)</h3>
+                 <pre><button class="copy-btn">Copiar</button><code>(defwindow control_panel
+    :monitor 0
+    :geometry (geometry :x "0%" :y "35px" :width "250px" :height "200px" :anchor "top right")
+    :stacking "fg"
+    :focusable false
+    (control_panel_content))
+
+(defwidget control_panel_content []
+    (box :class "control-panel-box" :orientation "vertical" :space-evenly false :spacing 15
+        (label :text "CONTROLES" :class "title")
+        (box :orientation "horizontal" :spacing 10 :valign "center"
+            (label :text "󰃠")
+            (scale :min 0 :max 100 :value {brightness_percent} :onchange "brightnessctl s {}%")
+        )
+        (box :orientation "horizontal" :spacing 10 :valign "center"
+            (label :text "")
+            (scale :min 0 :max 100 :value {volume_percent} :onchange "pactl set-sink-volume @DEFAULT_SINK@ {}%")
+        )
+        (box :orientation "horizontal" :space-evenly true :spacing 10
+            (button :onclick "wlogout -p layer-shell" "")
+            (button :onclick "systemctl suspend" "󰒲")
+            (button :onclick "systemctl hibernate" "󰤄")
+        )
+    )
+)
+
+(defpoll brightness_percent :interval "1s" "brightnessctl g | awk '{print int($1/255*100)}'")
+(defpoll volume_percent :interval "1s" "pactl get-sink-volume @DEFAULT_SINK@ | grep 'Volume:' | awk '{print $5}' | sed 's/%//'")
+</code></pre>
+
+                <h3 class="font-display text-2xl neon-text-pink mt-8 mb-2">Estilo do Painel (eww.scss)</h3>
+                <pre><button class="copy-btn">Copiar</button><code>.control-panel-box {
+    background-color: rgba(26, 16, 31, 0.9);
+    border: 1px solid #f000b8;
+    border-radius: 8px;
+    padding: 20px;
+    color: #e0e0e0;
+}
+
+.title {
+    font-family: 'VT323', monospace;
+    font-size: 24px;
+    color: #00f0f0;
+}
+
+scale trough {
+    all: unset;
+    background-color: #2c1c3b;
+    border-radius: 10px;
+    min-height: 10px;
+    min-width: 150px;
+}
+
+scale trough highlight {
+    background-color: #f000b8;
+    border-radius: 10px;
+}
+
+button {
+    font-size: 20px;
+    color: #00f0f0;
+}
+
+button:hover {
+    color: #f000b8;
+}
+</code></pre>
+            </div>
+
+            <div id="glitch" class="step-content">
+                <h2 class="font-display text-4xl neon-text-cyan mb-6">Fase 5: Distorção Temporal</h2>
+                <p class="mb-6">O efeito de "glitch" ao trocar de workspace é a assinatura deste setup. Vamos usar o <code class="bg-black/50 p-1 rounded">hyprshade</code> para aplicar um shader customizado.</p>
+                
+                <h3 class="font-display text-2xl neon-text-pink mb-2">1. Ativar o Hyprshade</h3>
+                <p class="mb-4">Primeiro, adicione o seguinte ao seu <code class="bg-black/50 p-1 rounded">hyprland.conf</code> para iniciar o hyprshade.</p>
+                <pre><button class="copy-btn">Copiar</button><code># Adicione no final do seu hyprland.conf
+exec-once = hyprshade auto
+</code></pre>
+                
+                <h3 class="font-display text-2xl neon-text-pink mt-8 mb-2">2. Obter e Configurar o Shader</h3>
+                <p class="mb-4">Você pode encontrar shaders de glitch online (procure por "glsl glitch effect"). Salve um como <code class="bg-black/50 p-1 rounded">~/.config/hypr/shaders/glitch.glsl</code>. Depois, edite a configuração do hyprshade em <code class="bg-black/50 p-1 rounded">~/.config/hypr/hyprshade.toml</code>.</p>
+                 <pre><button class="copy-btn">Copiar</button><code># ~/.config/hypr/hyprshade.toml
+[shaders]
+glitch = "~/.config/hypr/shaders/glitch.glsl"
+</code></pre>
+
+                <h3 class="font-display text-2xl neon-text-pink mt-8 mb-2">3. Ativar o Shader na Troca de Workspace</h3>
+                <p class="mb-4">Modifique seus atalhos de troca de workspace no <code class="bg-black/50 p-1 rounded">hyprland.conf</code> para ativar e desativar o shader rapidamente, criando o efeito de glitch.</p>
+                 <pre><button class="copy-btn">Copiar</button><code># Substitua seus atalhos de workspace antigos por estes
+bind = SUPER, 1, submap, workspaces
+submap = workspaces
+workspace = 1
+binde =, 1, exec, hyprshade on glitch && sleep 0.1 && hyprshade off && workspace, 1
+binde =, 2, exec, hyprshade on glitch && sleep 0.1 && hyprshade off && workspace, 2
+# ... etc para os outros workspaces
+bind = SUPER, escape, submap, reset
+submap = reset
+</code></pre>
+                <p class="mt-4 text-amber-300">Aviso: A eficácia e aparência do shader podem variar. Você talvez precise ajustar o código do shader ou o tempo de <code class="bg-black/50 p-1 rounded">sleep</code> para obter o efeito desejado.</p>
+            </div>
+
+            <div id="final" class="step-content">
+                <h2 class="font-display text-4xl neon-text-cyan mb-6">Fase Final: A Realidade Completa</h2>
+                <p class="mb-6">Os últimos detalhes unem toda a experiência.</p>
+                
+                <ul class="list-disc list-inside space-y-4 text-lg">
+                    <li>
+                        <strong>Wallpaper:</strong> Encontre um GIF ou vídeo com a temática de Katana ZERO ou cyberpunk. Use o comando <code class="bg-black/50 p-1 rounded">swww img /path/to/your/file.gif</code> para aplicá-lo.
+                    </li>
+                    <li>
+                        <strong>Fonte:</strong> A fonte <a href="https://fonts.google.com/specimen/VT323" target="_blank" class="underline neon-text-cyan">VT323</a> usada neste guia é uma ótima opção para títulos e elementos de destaque, imitando fontes de jogos retro.
+                    </li>
+                    <li>
+                        <strong>Cursor:</strong> Procure por temas de cursor com estilo neon no site do GNOME Look ou similar para completar a imersão.
+                    </li>
+                    <li>
+                        <strong>Rofi/Menus:</strong> Lembre-se de estilizar seus menus de aplicativos (como o Rofi) com a mesma paleta de cores para uma experiência consistente.
+                    </li>
+                </ul>
+
+                <p class="mt-8 text-xl">
+                    Sua nova realidade está completa. Agora vá em frente. Você tem trabalho a fazer.
+                </p>
+            </div>
+        </main>
+    </div>
+
+    <script>
+        document.addEventListener('DOMContentLoaded', function() {
+            const sections = document.querySelectorAll('.step-content');
+            const navLinks = document.querySelectorAll('.nav-link');
+
+            function updateActiveState() {
+                const hash = window.location.hash || '#intro';
+                
+                navLinks.forEach(link => {
+                    link.classList.remove('active');
+                    if (link.getAttribute('href') === hash) {
+                        link.classList.add('active');
+                    }
+                });
+
+                sections.forEach(section => {
+                    section.classList.remove('active');
+                    if ('#' + section.id === hash) {
+                        section.classList.add('active');
+                    }
+                });
+            }
+
+            navLinks.forEach(link => {
+                link.addEventListener('click', function(e) {
+                    // We don't prevent default, just update state after hash change
+                    setTimeout(updateActiveState, 0);
+                });
+            });
+            
+            window.addEventListener('hashchange', updateActiveState);
+            updateActiveState();
+
+            // Copy button functionality
+            const copyButtons = document.querySelectorAll('.copy-btn');
+            copyButtons.forEach(button => {
+                button.addEventListener('click', function() {
+                    const pre = this.parentElement;
+                    const code = pre.querySelector('code');
+                    const text = code.innerText;
+
+                    navigator.clipboard.writeText(text).then(() => {
+                        button.innerText = 'Copiado!';
+                        setTimeout(() => {
+                            button.innerText = 'Copiar';
+                        }, 2000);
+                    }).catch(err => {
+                        console.error('Failed to copy text: ', err);
+                    });
+                });
+            });
+        });
+    </script>
+</body>
+</html>
